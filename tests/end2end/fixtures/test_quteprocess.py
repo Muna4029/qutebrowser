@@ -356,6 +356,10 @@ def test_set(quteproc, value):
     ('[0509/185222.442798:ERROR:ssl_client_socket_impl.cc(959)] handshake failed; returned -1, SSL error code 1, net_error -202', True),
     # Random ignored message
     ('[503633:503650:0509/185222.442798:ERROR:ssl_client_socket_impl.cc(959)] handshake failed; returned -1, SSL error code 1, net_error -202', True),
+    # Newer Chromium versions use a colon before the source line number
+    ('[1388:3428:0814/030532.202:ERROR:../../../qtwebengine/src/3rdparty/'
+     'chromium/dbus/bus.cc:408] Failed to connect to the bus: Failed to connect '
+     'to socket /run/dbus/system_bus_socket: No such file or directory', True),
     # Qt 6.10+ on Windows CI during cache cleanup
     ('[1388:3428:0814/030532.202:ERROR:cache_util_win.cc(20)] Unable to move '
      'the cache: The system cannot find the file specified. (0x2)', True),
