@@ -1,4 +1,4 @@
-/* eslint-disable strict */
+/* eslint-disable strict, no-extend-native */
 /* (this file gets used as a snippet) */
 
 /*

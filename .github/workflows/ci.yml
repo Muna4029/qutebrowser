@@ -80,9 +80,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-        - testenv: py
+        - testenv: py-qt5
           image: archlinux-webengine
-        - testenv: py
+        - testenv: py-qt5
           image: archlinux-webengine-unstable
     container:
       image: qutebrowser/ci:${{ matrix.image }}

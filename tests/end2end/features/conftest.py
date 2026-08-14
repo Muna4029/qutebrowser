@@ -495,9 +495,8 @@ def expect_message(quteproc, server, category, message):
 
 
 @bdd.then(bdd.parsers.re(r'(?P<is_regex>regex )?"(?P<pattern>[^"]+)" should '
-                         r'be logged(?: within (?P<timeout>\d+)s)?'
-                         r'( with level (?P<loglevel>.*))?'))
-def should_be_logged(quteproc, server, is_regex, pattern, timeout, loglevel):
+                         r'be logged( with level (?P<loglevel>.*))?'))
+def should_be_logged(quteproc, server, is_regex, pattern, loglevel):
     """Expect the given pattern on regex in the log."""
     if is_regex:
         pattern = re.compile(pattern)
@@ -509,9 +508,6 @@ def should_be_logged(quteproc, server, is_regex, pattern, timeout, loglevel):
     }
     if loglevel:
         args['loglevel'] = getattr(logging, loglevel.upper())
-    if timeout:
-        args['timeout'] = int(timeout) * 1000
-
     line = quteproc.wait_for(**args)
     line.expected = True
 
