@@ -356,6 +356,13 @@ def test_set(quteproc, value):
     ('[0509/185222.442798:ERROR:ssl_client_socket_impl.cc(959)] handshake failed; returned -1, SSL error code 1, net_error -202', True),
     # Random ignored message
     ('[503633:503650:0509/185222.442798:ERROR:ssl_client_socket_impl.cc(959)] handshake failed; returned -1, SSL error code 1, net_error -202', True),
+    # Qt 6.10+ on Windows CI during cache cleanup
+    ('[1388:3428:0814/030532.202:ERROR:cache_util_win.cc(20)] Unable to move '
+     'the cache: The system cannot find the file specified. (0x2)', True),
+    ('[1388:8780:0814/030532.204:ERROR:disk_cache.cc(208)] Unable to create '
+     'cache', True),
+    ('[1388:8780:0814/030532.204:ERROR:gpu_disk_cache.cc(713)] Gpu Cache '
+     'Creation failed: -2', True),
     # Not ignored
     ('[26598:26598:0605/191429.639416:WARNING:audio_manager.cc(317)] Test', False),
 ])

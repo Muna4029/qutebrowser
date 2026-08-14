@@ -257,6 +257,14 @@ def is_ignored_chromium_message(line):
         # Qt 6.10 debug build
         # "[453900:453973:0909/000324.265214:WARNING:viz_main_impl.cc(85)]"
         "VizNullHypothesis is disabled (not a warning)",
+
+        # Qt 6.10 on Windows + GitHub Actions
+        # [3508:6056:1103/172403.602:ERROR:cache_util_win.cc(20)]
+        "Unable to move the cache: The system cannot find the file specified. (0x2)",
+        # [3508:5516:1103/172403.608:ERROR:disk_cache.cc(216)]
+        "Unable to create cache",
+        # [3508:5516:1103/172403.608:ERROR:gpu_disk_cache.cc(711)]
+        "Gpu Cache Creation failed: -2",
     ]
     return any(testutils.pattern_match(pattern=pattern, value=message)
                for pattern in ignored_messages)
