@@ -72,6 +72,20 @@ class FakeRequest:
         return self._server
 
 
+@pytest.mark.parametrize('message', [
+    'Fontconfig error: Cannot load default config file',
+    'Fontconfig error: Cannot load default config file: No such file: (null)',
+    'Fontconfig error: Cannot load default config file: File not found',
+])
+def test_ignored_fontconfig_message(message):
+    assert quteprocess.is_ignored_lowlevel_message(message)
+
+
+def test_unrelated_fontconfig_message_not_ignored():
+    assert not quteprocess.is_ignored_lowlevel_message(
+        'Fontconfig error: Failed to load a configured font')
+
+
 @pytest.fixture
 def request_mock(quteproc, monkeypatch, server):
     """Patch out a pytest request."""
