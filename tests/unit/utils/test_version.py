@@ -1018,6 +1018,7 @@ class TestWebEngineVersions:
         ('6.10.2', '134.0.6998.208', '144.0.7559.96'),
         ('6.11.0', '140.0.7339.225', '146.0.7680.80'),
         ('6.11.1', '140.0.7339.264', '148.0.7778.96'),
+        ('6.12.0', '140.0.7339.264', '147.0.7727.138'),
         ('6.99.0', None, None),
     ])
     def test_from_pyqt(self, freezer, pyqt_version, chromium_version, security_version):

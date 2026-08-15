@@ -664,6 +664,9 @@ class WebEngineVersions:
         ## Qt 6.11
         utils.VersionNumber(6, 11): (_BASES[140], '146.0.7680.80'),  # 2026-03-13
         utils.VersionNumber(6, 11, 1): ('140.0.7339.264', '148.0.7778.96'),  # 2026-05-05
+
+        ## Qt 6.12 (WIP, Beta 2)
+        utils.VersionNumber(6, 12): ('140.0.7339.264', '147.0.7727.138'),  # 2026-04-28
     }
 
     def __post_init__(self) -> None:
